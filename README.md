@@ -2,6 +2,8 @@
 
 一人美容室の店主が使う予約帳・会計・仕入れと、お客様がLINEから開く予約画面を体験できる日本語デモです。2026年6月16日（火）の架空の「美容室 こもれび」から始まります。
 
+[店主デモを開く](https://aki0221.github.io/salon-no-techo/)　｜　[お客様の予約画面](https://aki0221.github.io/salon-no-techo/#customer)　｜　[配布用QRコード](https://aki0221.github.io/salon-no-techo/access-qr.svg)
+
 ## 起動
 
 プロジェクトのルートで次を実行し、ブラウザーで http://localhost:3000/ を開きます。サイト本体は静的ファイルで構成され、ビルドやAPIキーの設定は不要です。
@@ -20,9 +22,9 @@ python3 -m http.server 3000 --directory site
 
 ## GitHub Pages
 
-新規リポジトリの Pages 設定で **Source → GitHub Actions** を選びます。`main` へのpush、またはActionsの **Deploy Salon no Techo to Pages → Run workflow** で、業務ルールのテスト、QR生成、静的サイトのデプロイが行われます。
+このリポジトリは **Deploy from a branch → gh-pages → / (root)** で配信します。`main` の更新時には GitHub Actions が業務ルールをテストします。公開するときはテスト済みの `site/` と配布用QRを `gh-pages` のルートに配置してpushします。GitHub Pagesがそのブランチを自動配信します。
 
-配信対象は `site/` です。公開URLのルートが店主画面、`#customer` がお客様画面です。画面の「QRコード」から、それぞれのURLをPNGで保存できます。ワークフローはPagesが返したURLを使い、同じ公開ディレクトリに `access-qr.svg` も生成します。
+配布用QRの再生成には `node scripts/pages-qr.cjs https://aki0221.github.io/salon-no-techo/` を実行します。生成先は `site/access-qr.svg` です。店主画面・お客様画面の「QRコード」からは、それぞれのURLをPNGで保存できます。
 
 ## 動作確認
 
