@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#234d43" />
+    <title>サロンの手帖 ｜ 今日の店</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./assets/qrcode.js"></script>
+    <script defer src="./model.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">本文へ</a>
+    <div class="shell">
+      <aside id="sidebar"></aside>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="sheet" aria-labelledby="dialog-title">
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="print-receipt"></div>
+    <noscript>デモを操作するにはJavaScriptを有効にしてください。</noscript>
+  </body>
+</html>
